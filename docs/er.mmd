@@ -1,0 +1,63 @@
+erDiagram
+    coworking ||--o{ workspace : "площадка - места"
+    plan ||--o{ member : "тариф - участники"
+    member ||--o{ booking : "участник - брони"
+    workspace ||--o{ booking : "место - брони"
+    workspace ||--o{ workspace_amenity : "место - оснащение"
+    amenity ||--o{ workspace_amenity : "оснащение - места"
+
+    coworking {
+        bigint coworking_id PK
+        text name UK
+        text city UK
+        text address UK
+        date opened_on
+    }
+    plan {
+        bigint plan_id PK
+        text name UK
+        numeric monthly_price
+        smallint included_hours
+        boolean can_book_meeting_rooms
+    }
+    member {
+        bigint member_id PK
+        bigint plan_id FK
+        text first_name
+        text last_name
+        text email UK
+        text phone
+        text company
+        date joined_on
+        boolean is_active
+    }
+    workspace {
+        bigint workspace_id PK
+        bigint coworking_id FK
+        text code UK
+        text kind
+        smallint floor
+        smallint capacity
+        numeric hourly_rate
+        boolean is_active
+    }
+    amenity {
+        bigint amenity_id PK
+        text name UK
+        numeric extra_price
+    }
+    workspace_amenity {
+        bigint workspace_id PK, FK
+        bigint amenity_id PK, FK
+        smallint quantity
+    }
+    booking {
+        bigint booking_id PK
+        bigint workspace_id FK
+        bigint member_id FK
+        tstzrange period
+        text title
+        text status
+        smallint people_count
+        timestamptz created_at
+    }
